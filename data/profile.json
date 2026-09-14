@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "name": "Meghana Goli",
+    "role": "Software Engineer",
+    "tagline": "Software Engineer · Portfolio",
+    "location": "Hyderabad, India",
+    "email": "meghanagoli05@gmail.com",
+    "careerGoal": "Open to Software Engineer and AI Engineer roles where I can own features end to end."
+  },
+  "about": {
+    "summary": "She builds things end-to-end — from polished React interfaces to REST APIs, databases, and everything in between. She likes systems that are clean, reliable, and built to scale. Currently adding AI to the mix and seeing what happens.",
+    "approach": [
+      {
+        "title": "Start with why.",
+        "description": "Before reaching for a framework, understand the problem. Fundamentals make the abstractions easier to reason about."
+      },
+      {
+        "title": "Build it.",
+        "description": "A working product teaches you more than a perfect plan. Get it out, see what happens, then iterate."
+      },
+      {
+        "title": "Sweat the small stuff.",
+        "description": "The difference between working and finished lives in the details — states, edge cases, performance, accessibility, and those last few pixels."
+      },
+      {
+        "title": "Stay curious.",
+        "description": "The stack doesn't end with what I already know. Right now, I'm exploring AI and agentic systems and figuring out where they can genuinely make products better."
+      }
+    ]
+  },
+  "education": [
+    {
+      "institution": "Neil Gogte Institute of Technology",
+      "affiliation": "Osmania University",
+      "degree": "B.E. in Computer Science & Engineering",
+      "location": "Hyderabad",
+      "period": "Nov 2022 – May 2026",
+      "coursework": [
+        "Data Structures & Algorithms",
+        "Object-Oriented Programming (OOP)",
+        "Database Management Systems (DBMS)",
+        "Operating Systems",
+        "Computer Networks"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "RealPage, Inc.",
+      "role": "Software Engineering Intern",
+      "type": "On-site",
+      "period": "Dec 2025 – Present",
+      "summary": "Built and shipped the HYSEA Annual Summit & Awards 2026 website end-to-end, migrated backend REST APIs for the LRO (Lease Rent Options) product to a newer Python runtime, and shipped new BI Chart reporting features on the revenue management platform.",
+      "bullets": [
+        "Built multiple UI pages and components for the HYSEA Annual Summit & Awards 2026 website in React.js and Tailwind CSS, crafting a fully responsive interface.",
+        "Deployed and maintained the live site via FileZilla for smooth production releases — a system that recorded 11K+ new users and 61K+ tracked events.",
+        "Migrated backend REST APIs for the LRO (Lease Rent Options) product from Python 3.5 to Python 3.13 to support the upgraded runtime.",
+        "Refactored backend dependencies, wrote unit tests, and validated API functionality for reliable production deployment.",
+        "Built 4 new interactive BI Chart reports (Lead Time Curve, Average Early Terminations, Average Lease Term, Lease Term Fraction for Renewals) in a C#/ASP.NET MVC revenue management platform.",
+        "Extended an editable-grid charting framework with full CRUD support — grid editing, save/cancel, bar chart rendering, print, and Excel export.",
+        "Implemented each chart end-to-end across controller, service, EF6 repository, and jQuery/jqGrid layers, ensuring consistency with 10+ existing BI Charts by replicating a proven edit/save architecture rather than building one-off solutions.",
+        "Developed custom Claude Code AI sub-agents (migration, chart-builder, and reference agents) that codified the BI Charts edit/save pattern as reusable knowledge, automating scaffolding and validation for new chart features and reducing repetitive engineering effort."
+      ],
+      "metrics": [
+        { "value": "11K+", "label": "new users" },
+        { "value": "61K+", "label": "tracked events" },
+        { "value": "4", "label": "new BI charts shipped" },
+        { "value": "3.5 → 3.13", "label": "Python runtime upgraded" }
+      ],
+      "tags": ["React.js", "Tailwind CSS", "Python", "REST APIs", "FileZilla", "C#", "ASP.NET MVC", "EF6", "jQuery", "Claude Code Sub-Agents"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "innovest",
+      "name": "Innovest",
+      "period": "May – Aug 2025",
+      "tagline": "AI investor–startup matchmaking platform",
+      "overview": "A membership-driven marketplace that pairs investors with startups and automates the busywork around deals — from payments to gated proposals.",
+      "role": "Full-stack + AI",
+      "repo": "https://github.com/meghanagoli/innovest",
+      "categories": ["AI", "Full-stack"],
+      "problem": "Investors and founders lose weeks to manual coordination — sifting proposals, chasing payments, gatekeeping access — and the real signal gets buried in the busywork.",
+      "solution": "A membership marketplace built on Next.js and Node.js: Stripe automates 100% of payments and gated access, while a content-based + collaborative filtering recommendation engine surfaces the right matches and cuts coordination time by 65%.",
+      "metrics": [
+        { "value": "100%", "label": "payments automated" },
+        { "value": "65%", "label": "less coordination time" },
+        { "value": "40%", "label": "better match accuracy" }
+      ],
+      "highlights": [
+        "Built a Next.js and Node.js platform with Stripe-powered memberships, automating 100% of payments, gated access, and proposal workflows.",
+        "Implemented a hybrid AI recommendation engine, cutting manual coordination time by 65% and improving investor–startup match accuracy by 40% using content-based and collaborative filtering."
+      ],
+      "stack": ["Next.js", "Node.js", "Artificial Intelligence", "Algorithms", "MongoDB", "Stripe"]
+    },
+    {
+      "id": "ai-interview-assistant",
+      "name": "AI Interview Assistant",
+      "tagline": "Timed AI interviews, scored automatically",
+      "overview": "A React-based AI interview platform with a timed candidate chat flow and an interviewer dashboard for reviewing resumes, scores, and interview histories. Built as a Swipe internship assignment.",
+      "role": "Full-stack + AI",
+      "repo": "https://github.com/Meghanagoli/Swipe_assignment",
+      "categories": ["AI"],
+      "metrics": [
+        { "value": "6", "label": "AI-generated questions per interview" },
+        { "value": "3", "label": "difficulty tiers with auto-timers" },
+        { "value": "2", "label": "role-based views: chat + dashboard" }
+      ],
+      "highlights": [
+        "Built a timed interview flow that uses the Gemini API to generate 6 questions per candidate (2 easy, 2 medium, 2 hard), with per-difficulty timers (20s / 60s / 120s) that auto-submit when time runs out and produce a final AI-generated score and summary.",
+        "Built an interviewer dashboard with resume parsing (PDF/DOCX) to auto-extract candidate details, search and score-based sorting, and Redux-persisted state with a \"Welcome back\" modal so an interview resumes exactly where a candidate left off."
+      ],
+      "stack": ["React.js", "Redux", "Node.js", "MongoDB", "Tailwind CSS", "Gemini AI API"]
+    },
+    {
+      "id": "captcha-solver",
+      "name": "Captcha Solver",
+      "period": "Oct 2024 – Feb 2025",
+      "tagline": "Custom-trained OCR, in the browser",
+      "overview": "A custom OCR model wrapped in a real-time Chrome extension that reads and clears alphanumeric CAPTCHAs — outperforming commonly used OCR tools.",
+      "role": "ML + Browser Extension",
+      "repo": "https://github.com/meghanagoli/captcha-solver",
+      "categories": ["ML"],
+      "metrics": [
+        { "value": "97.7%", "label": "OCR accuracy" },
+        { "value": "10+", "label": "sites automated" },
+        { "value": "85%", "label": "faster completion" }
+      ],
+      "highlights": [
+        "Engineered a browser-integrated CAPTCHA solver achieving 97.7% accuracy on alphanumeric CAPTCHAs using a custom-trained OCR model, outperforming Tesseract and PaddleOCR.",
+        "Built a real-time Chrome extension with a Python-Flask backend and JavaScript frontend, automating CAPTCHA resolution across 10+ websites and reducing completion time by 85%."
+      ],
+      "stack": ["OCR", "Python", "Flask", "JavaScript", "Chrome Extension"]
+    },
+    {
+      "id": "swasthya",
+      "name": "Swasthya",
+      "period": "Apr – Aug 2024",
+      "tagline": "Tech-driven assistance for elderly homes",
+      "overview": "A MERN care platform for elderly homes — monitoring vitals, reminding on medication, and connecting patients, caregivers and doctors through role-based dashboards.",
+      "role": "Full-stack + ML",
+      "repo": "https://github.com/meghanagoli/swasthya",
+      "categories": ["ML", "Full-stack"],
+      "metrics": [
+        { "value": "3", "label": "core modules" },
+        { "value": "1,000+", "label": "vitals records" },
+        { "value": "30%", "label": "earlier risk detection" }
+      ],
+      "highlights": [
+        "Developed a full-stack MERN platform with 3 core modules — health monitoring, medication reminders, and video consultations — with role-based dashboards for patients, caregivers, and doctors.",
+        "Integrated machine learning models trained on 1,000+ vitals records (blood pressure, oxygen, heart rate) to predict health risks, enabling 30% earlier risk detection during testing."
+      ],
+      "stack": ["MERN Stack", "Machine Learning", "Node.js", "MongoDB", "React"]
+    }
+  ],
+  "skills": [
+    {
+      "title": "Languages",
+      "icon": "code-2",
+      "items": ["Java", "Python", "JavaScript", "TypeScript", "C", "SQL"]
+    },
+    {
+      "title": "Frontend",
+      "icon": "layout-panel-top",
+      "items": ["React.js", "Next.js", "Tailwind CSS", "HTML5", "CSS3"]
+    },
+    {
+      "title": "Backend",
+      "icon": "server",
+      "items": ["Node.js", "Express.js", "Flask", "REST APIs"]
+    },
+    {
+      "title": "Databases",
+      "icon": "database",
+      "items": ["MongoDB", "MySQL", "PostgreSQL"]
+    },
+    {
+      "title": "AI & Machine Learning",
+      "icon": "brain-circuit",
+      "items": [
+        "Machine Learning (CNN & ANN)",
+        "Neural Networks (ANN, CNN)",
+        "OCR",
+        "Recommendation Systems",
+        "Data Preprocessing",
+        "LLM Systems",
+        "RAG",
+        "MCP",
+        "Prompt Engineering"
+      ]
+    },
+    {
+      "title": "Tools",
+      "icon": "wrench",
+      "items": ["Git", "GitHub", "GitHub Copilot", "Claude", "Docker", "Postman", "VS Code", "AWS (Basic)"]
+    },
+    {
+      "title": "Core CS",
+      "icon": "book-open",
+      "items": ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks"]
+    }
+  ],
+  "certifications": [
+    {
+      "type": "achievement",
+      "icon": "trophy",
+      "title": "RealPage Global AI Hackathon — Top 3",
+      "description": "Built an ML-based Implementation Risk Predictor analyzing project and implementation data to surface potential risks."
+    },
+    {
+      "type": "certification",
+      "icon": "cloud",
+      "title": "Oracle Cloud Infrastructure 2025 AI Foundations Associate",
+      "description": "Strong foundational knowledge of artificial intelligence and machine learning concepts, and the role of large language models alongside related OCI services.",
+      "url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=F1B15827A0149C9775F88B0F7658BE5F19B21E339126494DE85C91766464ABC8"
+    },
+    {
+      "type": "certification",
+      "icon": "graduation-cap",
+      "title": "The Complete Full-Stack Web Development Bootcamp — Udemy",
+      "description": "In-depth certification across frontend, backend (Node.js, Express), databases, APIs, and deployment.",
+      "url": "https://www.udemy.com/certificate/UC-d6bb1664-e04b-4aa1-afb8-e288130a4779/"
+    }
+  ],
+  "contact": {
+    "email": "meghanagoli05@gmail.com",
+    "location": "Hyderabad, India",
+    "socials": [
+      { "label": "LinkedIn", "icon": "briefcase", "href": "https://www.linkedin.com/in/meghana-goli" },
+      { "label": "GitHub", "icon": "git-branch", "href": "https://github.com/meghanagoli" },
+      { "label": "LeetCode", "icon": "code", "href": "https://leetcode.com/meghanagoli" }
+    ]
+  }
+}

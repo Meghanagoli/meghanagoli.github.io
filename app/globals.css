@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+
+  /* light palette (default) — each value is space-separated R G B so
+     Tailwind's rgb(var(--x) / <alpha-value>) utilities can apply opacity */
+  --color-bg: 243 242 246; /* #F3F2F6 */
+  --color-panel: 251 250 253; /* #FBFAFD */
+  --color-accent: 167 156 192; /* #A79CC0 */
+  --color-accent-deep: 110 100 134; /* #6E6486 */
+  --color-accent-pale: 237 234 243; /* #EDEAF3 */
+  --color-ink: 48 44 57; /* #302C39 */
+  --color-body: 84 79 96; /* #544F60 */
+  --color-muted: 101 95 115; /* #655F73 */
+  --color-line: 84 79 96;
+
+  /* fixed — an intentionally always-dark accent block (Contact, Footer,
+     the chat FAB) that doesn't change with the site theme */
+  --color-contrast: 48 44 57; /* #302C39 */
+  --color-on-contrast: 243 242 246; /* #F3F2F6 */
+  --color-on-contrast-muted: 201 196 214; /* #C9C4D6 */
+  --color-on-contrast-faint: 143 137 160; /* #8F89A0 */
+}
+
+/* system preference, only when the visitor hasn't made an explicit choice */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: 26 24 33;
+    --color-panel: 34 31 43;
+    --color-accent: 176 165 199;
+    --color-accent-deep: 214 204 232;
+    --color-accent-pale: 42 38 53;
+    --color-ink: 240 238 245;
+    --color-body: 196 190 209;
+    --color-muted: 150 143 166;
+    --color-line: 196 190 209;
+  }
+}
+
+/* explicit choice (stored in localStorage, applied by the blocking script
+   in app/layout.tsx) always wins over the system preference */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: 26 24 33;
+  --color-panel: 34 31 43;
+  --color-accent: 176 165 199;
+  --color-accent-deep: 214 204 232;
+  --color-accent-pale: 42 38 53;
+  --color-ink: 240 238 245;
+  --color-body: 196 190 209;
+  --color-muted: 150 143 166;
+  --color-line: 196 190 209;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: rgba(167, 156, 192, 0.28);
+  color: #302c39;
+}
+
+/* shimmering gradient text used on the hero name */
+.text-shimmer {
+  background-image: linear-gradient(
+    105deg,
+    rgb(var(--color-accent-deep)) 0%,
+    rgb(var(--color-accent-deep)) 43%,
+    rgb(var(--color-panel)) 50%,
+    color-mix(in srgb, rgb(var(--color-accent)) 30%, rgb(var(--color-panel))) 54%,
+    rgb(var(--color-accent-deep)) 61%,
+    rgb(var(--color-accent-deep)) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.font-feature-tnum {
+  font-feature-settings: "tnum";
+}
+
+/* thin scrollbar for the chat log */
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-accent)) transparent;
+}
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-accent));
+  border-radius: 999px;
+}
+
+/* brief glow when the portfolio agent scrolls a visitor to a matched section */
+.agent-highlight {
+  animation: agent-highlight-pulse 1.6s ease-out;
+}
+@keyframes agent-highlight-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(167, 156, 192, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 24px rgba(167, 156, 192, 0);
+  }
+}
