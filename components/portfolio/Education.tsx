@@ -47,11 +47,11 @@ export function Education() {
         <Reveal delayMs={150} className="mt-16 sm:mt-20">
           <SectionKicker>Recognition</SectionKicker>
           <h2 className="font-serif text-[2.6rem] font-normal leading-[1.02] tracking-[-0.01em] text-ink sm:text-[3.4rem] lg:text-[4.5rem]">
-            Certifications &amp; awards.
+            Certifications &amp; Achievements.
           </h2>
         </Reveal>
 
-        <div className="mt-9 grid gap-4 sm:grid-cols-3">
+        <div className="mt-9 grid gap-5 sm:grid-cols-2">
           {profile.certifications.map((c, i) => {
             const Icon = CERT_ICONS[c.icon as keyof typeof CERT_ICONS] ?? Trophy;
             const url = "url" in c ? c.url : undefined;
@@ -59,7 +59,7 @@ export function Education() {
               <Reveal
                 key={c.title}
                 delayMs={200 + i * 80}
-                className="flex flex-col gap-3 rounded-[16px] border border-body/10 bg-panel p-5 shadow-soft"
+                className="flex flex-col gap-3 rounded-[16px] border border-body/10 bg-panel p-6 shadow-soft sm:p-7"
               >
                 <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl border border-accent bg-accent-pale">
                   <Icon size={20} className="text-accent-deep" />
