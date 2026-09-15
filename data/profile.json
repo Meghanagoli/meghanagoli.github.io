@@ -228,7 +228,7 @@
     "socials": [
       { "label": "LinkedIn", "icon": "briefcase", "href": "https://www.linkedin.com/in/meghana-goli" },
       { "label": "GitHub", "icon": "git-branch", "href": "https://github.com/meghanagoli" },
-      { "label": "LeetCode", "icon": "code", "href": "https://leetcode.com/meghanagoli" }
+      { "label": "LeetCode", "icon": "code", "href": "https://leetcode.com/Meghana_Goli/" }
     ]
   }
 }
