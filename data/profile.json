@@ -50,16 +50,16 @@
       "role": "Software Engineering Intern",
       "type": "On-site",
       "period": "Dec 2025 – Present",
-      "summary": "Built and shipped the HYSEA Annual Summit & Awards 2026 website end-to-end, migrated backend REST APIs for the LRO (Lease Rent Options) product to a newer Python runtime, and shipped new BI Chart reporting features on the revenue management platform.",
+      "summary": "Built and shipped the HYSEA Annual Summit & Awards 2026 website end-to-end, migrated backend REST APIs on an enterprise platform to a newer Python runtime, and shipped new interactive BI reporting features.",
       "bullets": [
         "Built multiple UI pages and components for the HYSEA Annual Summit & Awards 2026 website in React.js and Tailwind CSS, crafting a fully responsive interface.",
         "Deployed and maintained the live site via FileZilla for smooth production releases — a system that recorded 11K+ new users and 61K+ tracked events.",
-        "Migrated backend REST APIs for the LRO (Lease Rent Options) product from Python 3.5 to Python 3.13 to support the upgraded runtime.",
-        "Refactored backend dependencies, wrote unit tests, and validated API functionality for reliable production deployment.",
-        "Built 4 new interactive BI Chart reports (Lead Time Curve, Average Early Terminations, Average Lease Term, Lease Term Fraction for Renewals) in a C#/ASP.NET MVC revenue management platform.",
-        "Extended an editable-grid charting framework with full CRUD support — grid editing, save/cancel, bar chart rendering, print, and Excel export.",
-        "Implemented each chart end-to-end across controller, service, EF6 repository, and jQuery/jqGrid layers, ensuring consistency with 10+ existing BI Charts by replicating a proven edit/save architecture rather than building one-off solutions.",
-        "Developed custom Claude Code AI sub-agents (migration, chart-builder, and reference agents) that codified the BI Charts edit/save pattern as reusable knowledge, automating scaffolding and validation for new chart features and reducing repetitive engineering effort."
+        "Migrated backend REST APIs for an enterprise revenue management platform from Python 3.5 to Python 3.13, modernizing the runtime and improving long-term maintainability.",
+        "Refactored backend dependencies, developed comprehensive unit tests, and validated API functionality to ensure reliable production deployment.",
+        "Built 4 interactive BI reporting features using C# and ASP.NET MVC, enhancing data visualization and reporting capabilities within an enterprise platform.",
+        "Extended an existing editable-grid reporting framework with full CRUD functionality, including inline editing, save/cancel workflows, dynamic chart rendering, printing, and Excel export.",
+        "Implemented reporting features across multiple application layers while following established architectural patterns to maintain consistency, reliability, and maintainability.",
+        "Developed AI-assisted engineering workflows to automate feature scaffolding, leverage existing implementation patterns, and validate new development, reducing repetitive engineering effort and improving development efficiency."
       ],
       "metrics": [
         { "value": "11K+", "label": "new users" },
