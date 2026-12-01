@@ -1,9 +1,9 @@
-import { ArrowUpRight, Trophy, Cloud, GraduationCap } from "lucide-react";
+import { ArrowUpRight, Trophy, Cloud, GraduationCap, Medal } from "lucide-react";
 import profile from "@/data/profile.json";
 import { Reveal } from "./Reveal";
 import { SectionKicker } from "./SectionKicker";
 
-const CERT_ICONS = { trophy: Trophy, cloud: Cloud, "graduation-cap": GraduationCap } as const;
+const CERT_ICONS = { trophy: Trophy, medal: Medal, cloud: Cloud, "graduation-cap": GraduationCap } as const;
 
 export function Education() {
   return (
@@ -55,15 +55,23 @@ export function Education() {
           {profile.certifications.map((c, i) => {
             const Icon = CERT_ICONS[c.icon as keyof typeof CERT_ICONS] ?? Trophy;
             const url = "url" in c ? c.url : undefined;
+            const badge = "badge" in c ? c.badge : undefined;
             return (
               <Reveal
                 key={c.title}
                 delayMs={200 + i * 80}
                 className="flex flex-col gap-3 rounded-[16px] border border-body/10 bg-panel p-6 shadow-soft sm:p-7"
               >
-                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl border border-accent bg-accent-pale">
-                  <Icon size={20} className="text-accent-deep" />
-                </span>
+                <div className="flex items-start justify-between gap-3">
+                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl border border-accent bg-accent-pale">
+                    <Icon size={20} className="text-accent-deep" />
+                  </span>
+                  {badge && (
+                    <span className="rounded-full bg-gradient-to-r from-[#e9c46a] to-[#f4a261] px-3.5 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#3a2a08] shadow-soft">
+                      {badge}
+                    </span>
+                  )}
+                </div>
                 <div>
                   <h4 className="font-serif text-[1.15rem] font-medium leading-snug text-ink">{c.title}</h4>
                   <p className="mt-1.5 text-[0.86rem] leading-relaxed text-muted">{c.description}</p>

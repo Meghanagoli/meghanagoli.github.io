@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
+import profile from "@/data/profile.json";
 import { Reveal } from "./Reveal";
 
 const COMMAND = "cat /etc/meghana";
@@ -21,6 +22,8 @@ const OUTPUT_LINES = [
 ];
 
 const DASH = "—";
+
+const HIRE_HREF = `mailto:${profile.contact.email}?subject=${encodeURIComponent("Hiring Opportunity – Meghana Goli")}`;
 
 function Prompt({ children }: { children?: ReactNode }) {
   return (
@@ -117,36 +120,53 @@ export function Hero() {
     >
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 sm:gap-16 md:grid-cols-2">
         <div>
-          <p className="mb-7 flex items-center font-mono text-[0.72rem] font-bold uppercase tracking-[0.2em] text-accent-deep">
-            Code {"·"} Ship {"·"} Repeat
+          <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-accent-deep/30 bg-accent-pale/40 px-4 py-1.5 font-mono text-[0.7rem] font-bold uppercase tracking-[0.16em] text-accent-deep">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7B9B72] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#7B9B72]" />
+            </span>
+            Open to opportunities {"·"} Hyderabad
           </p>
           <h1 className="text-shimmer whitespace-nowrap pb-1 font-serif text-[2.4rem] font-normal leading-[1.15] tracking-[-0.015em] animate-shimmer sm:text-[3.8rem] lg:text-[5rem]">
             Meghana Goli
           </h1>
-          <p className="mt-7 max-w-lg text-balance text-[1.05rem] leading-relaxed text-body">
-            I write code that ships,{" "}
-            <span className="text-accent-deep">breaks less than expected</span>, and occasionally talks back{" "}
-            {DASH} thanks to a growing obsession with AI.
+          <p className="mt-3 font-mono text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-accent-deep sm:text-[0.88rem]">
+            Software Engineer {"|"} AI &amp; Full-Stack Developer
           </p>
-          <div className="mt-10 flex flex-wrap gap-4">
+          <p className="mt-6 max-w-lg text-balance text-[1.05rem] leading-relaxed text-body">
+            I build <span className="text-accent-deep">scalable software</span>,{" "}
+            <span className="text-accent-deep">intelligent applications</span>, and reliable backend systems {DASH}
+            turning ideas into products that solve real problems.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {["Software Engineering", "Generative AI", "Full-Stack Development"].map((t) => (
+              <span
+                key={t}
+                className="rounded-full border border-body/15 bg-panel px-3.5 py-1.5 text-[0.78rem] font-medium text-body transition-colors duration-300 hover:border-accent-deep hover:text-accent-deep"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#work"
-              className="group inline-flex items-center gap-4 rounded-full border border-accent-deep py-1.5 pl-6 pr-1.5 text-[0.92rem] font-semibold text-accent-deep transition-all duration-500 hover:bg-accent-pale hover:shadow-[0_18px_46px_-20px_rgba(96,86,128,0.5)]"
+              className="group inline-flex items-center gap-3 rounded-full border border-accent-deep py-1 pl-5 pr-1 text-[0.86rem] font-semibold text-accent-deep transition-all duration-500 hover:bg-accent-pale hover:shadow-[0_14px_36px_-18px_rgba(96,86,128,0.5)]"
             >
               View my work
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-deep text-bg transition-transform duration-500 group-hover:rotate-45">
-                <ArrowUpRight size={18} />
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-deep text-bg transition-transform duration-500 group-hover:rotate-45">
+                <ArrowUpRight size={15} />
               </span>
             </a>
             <a
-              href="#contact"
-              className="inline-flex items-center gap-2 py-[15px] text-[0.92rem] font-semibold text-body underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-300 hover:text-accent-deep hover:decoration-accent-deep"
+              href={HIRE_HREF}
+              className="group inline-flex items-center gap-2.5 rounded-full bg-accent-deep px-5 py-[9px] text-[0.86rem] font-semibold text-bg shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:opacity-95"
             >
-              Get in touch <ArrowRight size={16} />
+              <Mail size={15} /> Hire me
             </a>
           </div>
           <p className="mt-6 text-[0.85rem] text-muted">
-            Or try the assistant in the corner — ask it anything about my work.
+            Or try the assistant in the corner {DASH} ask it anything about my work.
           </p>
         </div>
 

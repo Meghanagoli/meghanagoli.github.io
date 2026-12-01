@@ -13,9 +13,9 @@ const SECTION_ANCHOR: Record<Exclude<Intent, "general">, string> = {
 };
 
 const FALLBACK_TEXT =
-  "I couldn't find anything about that in Meghana's profile. I can help you explore her:\n\n" +
-  "• Projects\n• Skills\n• Experience\n• Education\n• Contact info\n\n" +
-  "Try asking something like \"What has she built?\" or \"What are her technical skills?\"";
+  "I don't have that information in Meghana's portfolio, and I won't guess. I can help with her:\n\n" +
+  "• Experience at RealPage\n• Projects\n• Skills\n• Education & certifications\n\n" +
+  `For anything else, you can reach her directly at ${profile.contact.email}.`;
 
 function describeChunk(chunk: RetrievedChunk): string {
   switch (chunk.section) {
@@ -35,7 +35,8 @@ function describeChunk(chunk: RetrievedChunk): string {
       const company = chunk.id.replace("exp-", "");
       const e = profile.experience.find((exp) => exp.company === company);
       if (!e) return chunk.text;
-      return `**${e.role} at ${e.company}** (${e.period})\n${e.summary}`;
+      const work = e.contributions.map((c) => `• **${c.title}** — ${c.description}`).join("\n");
+      return `**${e.role} at ${e.company}** (${e.period})\n${e.summary}\n\n${work}`;
     }
     case "education": {
       const institution = chunk.id.replace("edu-", "");

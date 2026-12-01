@@ -18,6 +18,13 @@ function getSolution(p: Project): string | undefined {
   return "solution" in p ? p.solution : undefined;
 }
 
+function getList(p: Project, k: "screenshots"): string[] {
+  return k in p ? ((p as unknown as Record<string, string[]>)[k] ?? []) : [];
+}
+function getStr(p: Project, k: "thumbnail" | "demo" | "contribution"): string | undefined {
+  return k in p ? (p as unknown as Record<string, string>)[k] : undefined;
+}
+
 export function Work() {
   const [filter, setFilter] = useState("All");
   const [open, setOpen] = useState<string | null>(null);
@@ -58,6 +65,9 @@ export function Work() {
             const isOpen = open === p.id;
             const problem = getProblem(p);
             const solution = getSolution(p);
+            const thumb = getStr(p, "thumbnail");
+            const shots = getList(p, "screenshots");
+            const demo = getStr(p, "demo");
 
             return (
               <Reveal key={p.id} delayMs={i * 70} className="border-b border-body/15">
@@ -82,6 +92,15 @@ export function Work() {
                     <span className="mt-1 block truncate text-[0.9rem] text-muted">{p.tagline}</span>
                   </span>
 
+                  {thumb && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={thumb}
+                      alt={`${p.name} screenshot`}
+                      className="hidden h-16 w-28 flex-none rounded-lg border border-body/10 object-cover object-top shadow-sm sm:block"
+                    />
+                  )}
+
                   <ChevronDown
                     size={20}
                     className={cn(
@@ -99,61 +118,83 @@ export function Work() {
                 >
                   <div className="overflow-hidden">
                     <div className="pb-8 pl-0 sm:pb-10 sm:pl-[52px]">
-                      <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.18em] text-accent-deep">
-                        {p.role}
-                      </p>
-
-                      <p className="mt-4 max-w-2xl text-[1rem] leading-relaxed text-body">{p.overview}</p>
-
-                      <p className="mt-3 max-w-2xl text-[0.86rem] leading-relaxed text-muted">
-                        <span className="font-semibold text-accent-deep">Built with:</span> {p.stack.join(", ")}
-                      </p>
-
-                      {problem && (
-                        <div className="mt-5">
-                          <p className="mb-1.5 font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-accent-deep">
-                            The problem
-                          </p>
-                          <p className="max-w-2xl text-[0.94rem] leading-relaxed text-body">{problem}</p>
+                      {shots.length > 0 && (
+                        <div className="mb-6 flex flex-col gap-4">
+                          {shots.map((src, n) => (
+                            <a
+                              key={src}
+                              href={src}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="block w-full max-w-3xl overflow-hidden rounded-xl border border-body/10 bg-panel shadow-sm transition-transform duration-300 hover:-translate-y-0.5"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={src} alt={`${p.name} screenshot ${n + 1}`} className="w-full" />
+                            </a>
+                          ))}
                         </div>
                       )}
+
+                      <p className="font-serif text-[1.25rem] font-medium text-ink">{p.name}</p>
+
+                      <p className="mt-3 text-[0.96rem] leading-relaxed text-body">
+                        {problem ? (
+                          <>
+                            <span className="font-semibold text-ink">Problem: </span>
+                            {problem}
+                          </>
+                        ) : (
+                          p.overview
+                        )}
+                      </p>
                       {solution && (
-                        <div className="mt-4">
-                          <p className="mb-1.5 font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-accent-deep">
-                            The solution
-                          </p>
-                          <p className="max-w-2xl text-[0.94rem] leading-relaxed text-body">{solution}</p>
-                        </div>
+                        <p className="mt-2 text-[0.96rem] leading-relaxed text-body">
+                          <span className="font-semibold text-ink">Solution: </span>
+                          {solution}
+                        </p>
                       )}
 
-                      <ul className="mt-5 flex flex-col gap-2.5">
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {p.stack.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-md bg-body/[0.07] px-2.5 py-1 text-[0.8rem] font-semibold text-ink"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+
+                      <p className="mt-6 font-serif text-[1.1rem] font-semibold text-ink">Key outcomes</p>
+                      <ul className="mt-2 flex flex-col gap-1.5">
                         {p.highlights.map((h) => (
-                          <li key={h} className="flex items-start gap-3 text-[0.92rem] leading-relaxed text-body">
-                            <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-accent" />
+                          <li key={h} className="flex items-start gap-3 text-[0.94rem] leading-relaxed text-body">
+                            <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-ink" />
                             {h}
                           </li>
                         ))}
                       </ul>
 
-                      <div className="mt-6 flex flex-wrap gap-6">
-                        {p.metrics.map((m) => (
-                          <div key={m.label}>
-                            <p className="font-serif text-[1.5rem] font-medium text-accent-deep">{m.value}</p>
-                            <p className="max-w-[9rem] text-[0.7rem] uppercase leading-tight tracking-wide text-muted">
-                              {m.label}
-                            </p>
-                          </div>
-                        ))}
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        {demo && (
+                          <a
+                            href={demo}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="inline-flex items-center gap-2 rounded-full bg-accent-deep px-5 py-2.5 text-[0.86rem] font-semibold text-bg transition-opacity duration-300 hover:opacity-90"
+                          >
+                            Live demo <ArrowUpRight size={15} />
+                          </a>
+                        )}
+                        <a
+                          href={p.repo}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex items-center gap-2 rounded-full border border-accent-deep px-5 py-2.5 text-[0.86rem] font-semibold text-accent-deep transition-colors duration-300 hover:bg-panel"
+                        >
+                          GitHub repository <ArrowUpRight size={15} />
+                        </a>
                       </div>
-
-                      <a
-                        href={p.repo}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="mt-7 inline-flex items-center gap-2 rounded-full border border-accent-deep px-5 py-2.5 text-[0.86rem] font-semibold text-accent-deep transition-colors duration-300 hover:bg-panel"
-                      >
-                        View repository <ArrowUpRight size={15} />
-                      </a>
                     </div>
                   </div>
                 </div>

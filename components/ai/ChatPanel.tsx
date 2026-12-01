@@ -1,20 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Send, Trash2 } from "lucide-react";
+import { ArrowUpRight, Send, Sparkles, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ChatMessage } from "@/lib/agent/types";
 import { runAgent, MAX_INPUT_CHARS } from "@/lib/agent/agent";
 import { ChatMessageBubble } from "./ChatMessageBubble";
 
 const WELCOME_MESSAGE =
-  "Hi! Ask me about Meghana's projects, skills, experience, or education, and I'll help you find what you're looking for.";
+  "Hi! Ask me about Meghana's RealPage work, projects, skills or education. I only answer from her portfolio, so you will never get made-up details.";
 
 const SUGGESTIONS = [
-  "What has Meghana built?",
-  "What are her technical skills?",
-  "Tell me about her experience at RealPage.",
-  "What AI projects has she worked on?",
+  "What did Meghana work on at RealPage?",
+  "Explain her backend modernization experience.",
+  "What is her strongest full-stack project?",
+  "What practical experience does she have with GenAI?",
+  "What makes her different from other freshers?",
+  "What technologies can she work with independently?",
 ];
 
 function makeId() {
@@ -73,41 +75,48 @@ export function ChatPanel({ open }: { open: boolean }) {
       aria-modal="false"
       aria-label="Meghana's portfolio agent"
       className={cn(
-        "fixed bottom-24 right-4 z-[65] flex w-[calc(100%-2rem)] max-w-[400px] flex-col overflow-hidden rounded-[22px] border border-body/10 bg-panel shadow-lifted transition-all duration-300 sm:bottom-28 sm:right-8",
-        "h-[min(600px,calc(100dvh-8rem))]",
+        "fixed bottom-24 right-4 z-[65] flex w-[calc(100%-2rem)] max-w-[620px] flex-col overflow-hidden rounded-[26px] border-2 border-accent-deep/40 bg-[rgb(var(--color-chat))] shadow-[0_30px_80px_-12px_rgba(48,44,57,0.55)] ring-1 ring-black/5 transition-all duration-300 sm:bottom-28 sm:right-8",
+        "h-[min(720px,calc(100dvh-7rem))]",
         open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
       )}
     >
-      <header className="flex items-center justify-between gap-3 border-b border-body/10 bg-accent-pale/60 px-5 py-4">
-        <div>
-          <p className="font-serif text-[1.15rem] font-medium text-ink">Meghana&rsquo;s Assistant</p>
-          <p className="text-[0.7rem] text-muted">Ask about her projects, skills, or experience</p>
+      <header className="flex items-center justify-between gap-3 border-b border-accent-deep/25 bg-accent-deep/15 px-6 py-5">
+        <div className="flex items-center gap-3.5">
+          <span className="relative flex h-11 w-11 flex-none items-center justify-center rounded-full bg-accent-deep text-bg shadow-soft">
+            <Sparkles size={20} />
+            <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-panel bg-[#7B9B72]" />
+          </span>
+          <div>
+            <p className="font-serif text-[1.25rem] font-medium leading-tight text-ink">Meghana&rsquo;s Assistant</p>
+            <p className="mt-0.5 text-[0.76rem] text-muted">Answers only from her portfolio</p>
+          </div>
         </div>
         <button
           onClick={clearConversation}
           aria-label="Clear conversation"
-          className="flex h-8 w-8 flex-none items-center justify-center rounded-full text-muted transition-colors hover:bg-panel/60 hover:text-accent-deep"
+          className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-muted transition-colors hover:bg-body/10 hover:text-accent-deep"
         >
-          <Trash2 size={15} />
+          <Trash2 size={16} />
         </button>
       </header>
 
-      <div ref={scrollRef} className="chat-scroll flex-1 overflow-y-auto px-4 py-4">
-        <div className="flex flex-col gap-3">
+      <div ref={scrollRef} className="chat-scroll flex-1 overflow-y-auto px-5 py-6">
+        <div className="flex flex-col gap-5">
           {messages.map((m) => (
             <ChatMessageBubble key={m.id} message={m} />
           ))}
 
           {messages.length === 1 && (
-            <div className="mt-2 flex flex-col gap-2">
-              <p className="text-[0.72rem] uppercase tracking-wide text-muted">Try asking</p>
+            <div className="mt-1 flex flex-col gap-2.5">
+              <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.18em] text-accent-deep">Try asking</p>
               {SUGGESTIONS.map((s) => (
                 <button
                   key={s}
                   onClick={() => handleSend(s)}
-                  className="rounded-xl border border-body/15 bg-panel/70 px-3.5 py-2.5 text-left text-[0.85rem] text-body transition-colors hover:border-accent hover:bg-accent-pale"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-body/15 bg-panel px-4 py-3 text-left text-[0.92rem] leading-snug text-body transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-deep hover:shadow-soft"
                 >
                   {s}
+                  <ArrowUpRight size={15} className="flex-none text-accent-deep opacity-50 transition-opacity group-hover:opacity-100" />
                 </button>
               ))}
             </div>
@@ -115,7 +124,7 @@ export function ChatPanel({ open }: { open: boolean }) {
         </div>
       </div>
 
-      <div className="border-t border-body/10 p-4">
+      <div className="border-t border-accent-deep/25 bg-accent-deep/10 p-5">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -140,13 +149,13 @@ export function ChatPanel({ open }: { open: boolean }) {
             }}
             placeholder="Ask about Meghana's work…"
             rows={1}
-            className="max-h-28 flex-1 resize-none rounded-xl border border-body/15 bg-panel/70 px-3.5 py-2.5 text-[0.9rem] text-ink outline-none transition-colors focus:border-accent"
+            className="max-h-32 flex-1 resize-none rounded-2xl border border-accent-deep/30 bg-panel px-4 py-3 text-[0.95rem] text-ink outline-none transition-colors focus:border-accent"
           />
           <button
             type="submit"
             disabled={!input.trim()}
             aria-label="Send message"
-            className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-accent-deep text-bg transition-opacity disabled:opacity-40"
+            className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-accent-deep text-bg transition-opacity disabled:opacity-40"
           >
             <Send size={16} />
           </button>

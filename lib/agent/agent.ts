@@ -14,6 +14,7 @@
 import { detectIntent } from "./intent";
 import { retrieve, rawTokenize, getSectionChunks } from "./retrieval";
 import { buildResponse } from "./responses";
+import { matchFaq } from "./faq";
 import type { AgentResult } from "./types";
 
 export const MAX_INPUT_CHARS = 300;
@@ -52,6 +53,9 @@ export function runAgent(rawQuestion: string): AgentResult {
   if (BYE_PATTERN.test(question)) {
     return { text: BYE_RESPONSE, matched: true };
   }
+
+  const faq = matchFaq(question);
+  if (faq) return faq;
 
   const intent = detectIntent(rawTokenize(question));
   let chunks = retrieve(question, intent);

@@ -85,7 +85,7 @@ function buildChunks(): RawChunk[] {
       "experience",
       `${exp.role} at ${exp.company}`,
       `exp-${exp.company}`,
-      `${exp.role} at ${exp.company} (${exp.type}), ${exp.period}. ${exp.summary} Responsibilities: ${exp.bullets.join(" ")} Technologies used: ${exp.tags.join(", ")}. Metrics: ${exp.metrics.map((m) => `${m.value} ${m.label}`).join(", ")}.`,
+      `${exp.role} at ${exp.company} (${exp.type}), ${exp.period}. ${exp.summary} Key contributions: ${exp.contributions.map((c) => `${c.title}: ${c.description} (${c.stack.join(", ")})`).join(" ")} Responsibilities: ${exp.bullets.join(" ")} Technologies used: ${exp.tags.join(", ")}. Metrics: ${exp.metrics.map((m) => `${m.value} ${m.label}`).join(", ")}.`,
     );
   }
 
